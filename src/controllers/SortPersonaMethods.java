@@ -15,8 +15,14 @@ public class SortPersonaMethods {
             }
     }
 
-    public void quickSort(Persona[] personas, int inicio, int fin){
-        if(inicio < fin){
+    public void quickSort(Persona[] personas, int inicio, int fin) {
+        if (inicio < fin) {
+            // Pivot aleatorio para evitar StackOverflow
+            int pivotIdx = inicio + (int)(Math.random() * (fin - inicio));
+            Persona temp = personas[pivotIdx];
+            personas[pivotIdx] = personas[fin];
+            personas[fin] = temp;
+
             int indicePivote = particionar(personas, inicio, fin);
             quickSort(personas, inicio, indicePivote - 1);
             quickSort(personas, indicePivote + 1, fin);

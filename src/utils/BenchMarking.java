@@ -16,8 +16,8 @@ public class BenchMarking {
             long fin = System.nanoTime();
 
             double duracion = fin - inicio;
-            
-            return new Resultado(algoritmo, escenario, sample, duracion / 1_000_000, duracion); // Convertir a milisegundos
+            double tiempoMillis = duracion/1_000_000.0;
+            return new Resultado(algoritmo, escenario, sample, duracion, tiempoMillis); // Convertir a milisegundos
         } catch (Exception e) {
             throw new RuntimeException("Error al medir el tiempo de ejecución", e);
         }

@@ -12,7 +12,7 @@ public class Resultado {
         this.escenario = escenario;
         this.sample = sample;
         this.tiempoNano = tiempoNano;
-        this.tiempoMillis = tiempoNano / 1_000_000; // Convertir a milisegundos
+        this.tiempoMillis = tiempoMillis;
     }
 
     public String getAlgoritmo() {
